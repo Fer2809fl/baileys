@@ -329,6 +329,27 @@ for (const code of [401, 403, 405, 419, 440, 500, 411, 516]) {
 assert.equal(reconnect.shouldReconnect('test', 428).shouldReconnect, true);
 assert.equal(reconnect.shouldReconnect('test', 515).delay, 0);
 
+const startedReconnect = new SmartReconnect(reconnectLogger, {
+  INITIAL_DELAY: 0,
+  MAX_DELAY: 0,
+  JITTER_FACTOR: 0
+});
+const startResult = await startedReconnect.handleDisconnect('temporary', 428, async () => undefined);
+assert.equal(startResult.started, true);
+assert.equal(startedReconnect.getStats().successfulReconnects, 0);
+startedReconnect.onSuccessfulReconnect();
+assert.equal(startedReconnect.getStats().successfulReconnects, 1);
+
+const cancelledReconnect = new SmartReconnect(reconnectLogger, {
+  INITIAL_DELAY: 100,
+  MAX_DELAY: 100,
+  JITTER_FACTOR: 0
+});
+const pendingReconnect = cancelledReconnect.handleDisconnect('temporary', 428, async () => undefined);
+cancelledReconnect.cancelPendingReconnect();
+assert.equal((await pendingReconnect).cancelled, true);
+cancelledReconnect.cleanup();
+
 const authSmokeDir = join(tmpdir(), `baileys-auth-smoke-${process.pid}-${Date.now()}`);
 try {
   const authState = await useMultiFileAuthState(authSmokeDir);
