@@ -1,7 +1,7 @@
 {
   "name": "@fer2809fl/baileys",
   "type": "module",
-  "version": "7.0.8",
+  "version": "7.0.9",
   "description": "BAILEYS",
   "homepage": "https://github.com/Fer2809fl/baileys",
   "repository": {
@@ -84,6 +84,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 --types node type-tests/public-api.ts",
-    "test:smoke": "node type-tests/runtime-smoke.mjs"
+    "test:smoke": "node type-tests/runtime-smoke.mjs",
+    "check:js": "node scripts/check-js.js",
+    "check": "npm run typecheck && npm run test:smoke && npm run check:js"
   }
 }
