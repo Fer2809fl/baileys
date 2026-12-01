@@ -5,29 +5,31 @@
 # Baileys
 ### API de WhatsApp Web para Node.js
 
-[![version](https://img.shields.io/badge/version-7.0.8-blueviolet)](https://github.com/Fer2809fl/baileys/releases)
+[![version](https://img.shields.io/badge/version-7.0.9-blueviolet)](https://github.com/Fer2809fl/baileys/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-supported-blue)](https://www.typescriptlang.org)
 
 *Conecta tus proyectos de Node.js con WhatsApp Web mediante una API flexible, sin Selenium.*
 
-**Versión actual: `7.0.8` · Mantenido por [Fer2809fl](https://github.com/Fer2809fl)**
+**Versión actual: `7.0.9` · Mantenido por [Fer2809fl](https://github.com/Fer2809fl)**
 
 </div>
 
 ---
 
-## 🆕 Novedades — v7.0.8
+## 🆕 Novedades — v7.0.9
 
-**Historial de mensajes (nuevo sistema) y arreglos de estabilidad.** Detalle completo en el [CHANGELOG](CHANGELOG.md).
+**Estabilidad de conexión, protección de sesiones y compatibilidad con la versión real de WhatsApp Web.**
 
-- 📜 **Historial bajo demanda:** `fetchMessageHistoryAndWait`, `fetchFullHistory` y `requestHistorySyncChunkRetry` (ver [Historial de mensajes](#-historial-de-mensajes)).
-- 📡 **Evento nuevo** `history-sync.response` y `messaging-history.set` ahora trae `statusMessages`, `pastParticipants`, `callLogRecords`, `chunkOrder` y `messageAccessStatus`.
-- 🧰 **`MessageQueue`:** ya no descarta como "duplicados" mensajes distintos al mismo chat, y respeta el orden de prioridad cuando la cola se llena.
-- 💾 **`EnhancedCache` y `ScheduledMessages`:** escrituras atómicas, agrupadas y acotadas (el archivo de caché ya no crece sin límite).
-- ⏱️ Temporizadores internos con `unref()`: ya no impiden que el proceso termine.
-- 🔎 `fetchLatestBaileysVersion` ya no depende de la línea 7 del archivo remoto.
+- 🔌 **Reconexión más segura:** distingue cierres recuperables de sesiones que requieren intervención. Los códigos terminales (incluido 516) ya no provocan ciclos de reintentos.
+- ✅ **Conexión confirmada:** el reconector solo marca una reconexión como exitosa cuando llega `connection.update` con `connection: 'open'`; crear un socket ya no se cuenta como conexión lista.
+- 🔐 **Autenticación protegida:** `useMultiFileAuthState` escribe mediante archivo temporal y renombrado atómico. Si un archivo de credenciales está dañado, informa el error y conserva el archivo en lugar de crear credenciales nuevas silenciosamente.
+- 🌐 **Versión viva de WhatsApp Web:** `fetchLatestBaileysVersion()` consulta la revisión anunciada por `web.whatsapp.com/sw.js`, manteniendo el mismo formato de respuesta y la compatibilidad con llamadas existentes.
+- 📰 **Canales bajo control:** el seguimiento automático de un newsletter queda desactivado por defecto; actívalo expresamente con `autoFollowNewsletterOnConnect: true` si lo necesitas.
+- 🧪 **Verificación del proyecto:** `npm run check` ejecuta comprobación de tipos, pruebas de funcionamiento y validación sintáctica de los archivos JavaScript publicados.
+
+> **Nota sobre el código 516:** la librería detiene los reintentos automáticos para evitar ciclos de vinculación. Esto no significa que el protocolo de vinculación de WhatsApp Business esté reparado; algunos casos reportados dependen de cambios del servidor de WhatsApp.
 
 ---
 
