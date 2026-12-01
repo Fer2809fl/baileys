@@ -180,7 +180,7 @@ yarn add github:Fer2809fl/baileys
 ```json
 {
   "dependencies": {
-    "@fer2809fl/baileys": "^7.0.8"
+    "@fer2809fl/baileys": "^7.0.9"
   }
 }
 ```
@@ -489,7 +489,7 @@ Los botones especiales que van **solos** en el mensaje (`send_location`, `cta_ca
 
 ---
 
-## 🪪 Tarjetas de vista previa sin URL (External Ad Reply) — v7.0.8
+## 🪪 Tarjetas de vista previa sin URL (External Ad Reply)
 
 Puedes enviar una tarjeta con miniatura local, título y descripción **sin publicar ni mostrar un enlace**. La miniatura se pasa como `Buffer` o `Uint8Array`; no necesitas subirla a un servidor.
 
@@ -898,7 +898,7 @@ sock.ev.on('history-sync.response', ({ type, requestId, responseCode, canRecover
 - ⚡ **Botones con acción: recordatorio, ubicación y encuesta que responden solos** *(Actualización 1.0.0)*
 - 🧱 **Wrappers de Native Flow: send_location, cta_reminder, webview, catálogo y más** *(Actualización 1.0.0)*
 - 🖼️ **Previsualización automática de links en botones y mensajes** *(Actualización 1.0.0)*
-- 📜 **Historial de mensajes bajo demanda (por chat o completo)** *(7.0.8)*
+- 📜 **Historial de mensajes bajo demanda (por chat o completo)** 
 - 👥 Soporte para grupos y chats privados
 
 ### Técnicas
