@@ -323,7 +323,7 @@ const reconnect = new SmartReconnect(reconnectLogger, {
   MAX_DELAY: 100,
   JITTER_FACTOR: 0
 });
-for (const code of [401, 403, 419, 440, 500, 411, 516]) {
+for (const code of [401, 403, 405, 419, 440, 500, 411, 516]) {
   assert.equal(reconnect.shouldReconnect('test', code).shouldReconnect, false, `code ${code} must not retry`);
 }
 assert.equal(reconnect.shouldReconnect('test', 428).shouldReconnect, true);
