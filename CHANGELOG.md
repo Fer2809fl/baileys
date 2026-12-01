@@ -1,7 +1,5 @@
 # Changelog
 
-# Changelog
-
 ## 7.0.9
 
 ### Conexión y reconexión
