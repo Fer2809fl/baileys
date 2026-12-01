@@ -3,7 +3,7 @@
 ## 7.0.9
 
 ### Conexión y reconexión
-- `SmartReconnect`: ahora clasifica como terminales los códigos 401, 403, 419, 440, 500, 411 y 516; no inicia ciclos de reconexión para sesiones cerradas, reemplazadas o emparejamientos rechazados.
+- `SmartReconnect`: ahora clasifica como terminales los códigos 401, 403, 405, 419, 440, 500, 411 y 516; no inicia ciclos de reconexión para sesiones cerradas, reemplazadas o emparejamientos rechazados.
 - El código 515 (reinicio requerido) se procesa con reinicio inmediato.
 - Los cierres repetidos no apilan temporizadores de reconexión.
 - Crear un socket ya no se registra como conexión exitosa: el contador y el estado estable se actualizan cuando llega `connection: 'open'`.
