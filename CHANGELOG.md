@@ -1,5 +1,37 @@
 # Changelog
 
+# Changelog
+
+## 7.0.9
+
+### Conexión y reconexión
+- `SmartReconnect`: ahora clasifica como terminales los códigos 401, 403, 419, 440, 500, 411 y 516; no inicia ciclos de reconexión para sesiones cerradas, reemplazadas o emparejamientos rechazados.
+- El código 515 (reinicio requerido) se procesa con reinicio inmediato.
+- Los cierres repetidos no apilan temporizadores de reconexión.
+- Crear un socket ya no se registra como conexión exitosa: el contador y el estado estable se actualizan cuando llega `connection: 'open'`.
+- El temporizador de estabilidad se limpia al cerrar/reiniciar el gestor y no mantiene vivo el proceso.
+
+### Autenticación y almacenamiento
+- `useMultiFileAuthState` guarda los JSON con archivo temporal, sincronización y renombrado atómico.
+- Los errores de lectura distintos de `ENOENT` (incluido JSON dañado) ahora se notifican y preservan el archivo original; ya no se sustituyen silenciosamente las credenciales por una sesión nueva.
+- Los archivos temporales incompletos se limpian cuando falla una escritura.
+
+### Protocolo y configuración
+- `fetchLatestBaileysVersion()` consulta la revisión publicada directamente por WhatsApp Web, en lugar de depender de un valor estático del repositorio upstream. Conserva la firma y el formato de retorno existentes.
+- El seguimiento automático de newsletters queda desactivado por defecto; se puede habilitar explícitamente mediante `autoFollowNewsletterOnConnect: true`.
+- El fallback de versión se conserva para cuando WhatsApp no responde; en ese caso `isLatest` sigue siendo `false`.
+
+### Calidad
+- Nuevo `npm run check`: combina typecheck, pruebas runtime y validación sintáctica de JavaScript en `lib/` y `WAProto/`.
+- Se agregan pruebas para clasificación de desconexiones y preservación de credenciales dañadas.
+
+### Compatibilidad
+- Se mantienen las firmas públicas y los exports usados por integraciones existentes, incluyendo Asta Type.
+- No se cambian los nombres de eventos, métodos de envío ni estructuras de mensajes.
+
+### Limitaciones conocidas
+- El código 516 se trata como terminal para detener reintentos; no se presenta como una solución al cambio de vinculación de WhatsApp Business. El flujo de `encryption-metadata` no se modifica sin una especificación verificable del servidor.
+
 ## 7.0.8
 
 ### Historial de mensajes (nuevo sistema)
