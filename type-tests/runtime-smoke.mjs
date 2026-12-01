@@ -6,6 +6,8 @@ import { writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { addTransactionCapability } from '../lib/Utils/auth-utils.js';
+import { SmartReconnect } from '../lib/Utils/smart-reconnect.js';
+import { useMultiFileAuthState } from '../lib/Utils/use-multi-file-auth-state.js';
 import { downloadEncryptedContent, getWAUploadToServer, toBuffer } from '../lib/Utils/messages-media.js';
 import { proto } from '../WAProto/index.js';
 import processMessage from '../lib/Utils/process-message.js';
@@ -306,5 +308,40 @@ assert.equal(
   await transactionKeys.transaction(async () => 'after', 'smoke-after'),
   'after'
 );
+
+
+
+const reconnectLogger = {
+  info: () => undefined,
+  warn: () => undefined,
+  error: () => undefined,
+  debug: () => undefined
+};
+const reconnect = new SmartReconnect(reconnectLogger, {
+  MAX_RETRIES: 2,
+  INITIAL_DELAY: 10,
+  MAX_DELAY: 100,
+  JITTER_FACTOR: 0
+});
+for (const code of [401, 403, 419, 440, 500, 411, 516]) {
+  assert.equal(reconnect.shouldReconnect('test', code).shouldReconnect, false, `code ${code} must not retry`);
+}
+assert.equal(reconnect.shouldReconnect('test', 428).shouldReconnect, true);
+assert.equal(reconnect.shouldReconnect('test', 515).delay, 0);
+
+const authSmokeDir = join(tmpdir(), `baileys-auth-smoke-${process.pid}-${Date.now()}`);
+try {
+  const authState = await useMultiFileAuthState(authSmokeDir);
+  await authState.saveCreds();
+  const authFile = join(authSmokeDir, 'creds.json');
+  await writeFile(authFile, '{broken-json', 'utf8');
+  await assert.rejects(
+    () => useMultiFileAuthState(authSmokeDir),
+    /Failed to read auth state file/
+  );
+  assert.equal(await (await import('node:fs/promises')).readFile(authFile, 'utf8'), '{broken-json');
+} finally {
+  await rm(authSmokeDir, { recursive: true, force: true });
+}
 
 console.log('Runtime smoke tests passed');
