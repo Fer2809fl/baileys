@@ -1,6 +1,7 @@
 export * from "./Auth.js";
 export * from "./GroupMetadata.js";
 export * from "./Chat.js";
+export * from "./ChatTheme.js";
 export * from "./Contact.js";
 export * from "./State.js";
 export * from "./Message.js";
