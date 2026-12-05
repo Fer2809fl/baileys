@@ -219,7 +219,7 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
   setChatTheme: (jid: string, theme: string | import("../index.js").ChatThemeSetting, options?: import("../index.js").ChatWallpaperOptions & import("../index.js").MessageRelayOptions) => Promise<string>;
   setChatThemeColor: (jid: string, colorOptions?: import("../index.js").ChatThemeColorOptions, options?: import("../index.js").ChatWallpaperOptions & import("../index.js").MessageRelayOptions) => Promise<string>;
   clearChatTheme: (jid: string, options?: import("../index.js").ChatWallpaperOptions & import("../index.js").MessageRelayOptions) => Promise<string>;
-  setChatWallpaper: (jid: string, image: import("../index.js").ChatWallpaperInput, options?: import("../index.js").ChatWallpaperOptions & MessageRelayOptions) => Promise<string>;
+  setChatWallpaper: (jid: string, image: import("../index.js").ChatWallpaperInput, options?: import("../index.js").ChatWallpaperOptions & import("../index.js").MessageRelayOptions) => Promise<string>;
   updateMemberLabel: (jid: string, memberLabel: string) => Promise<string>;
   updateMediaMessage: (
     message: import("../index.js").WAMessage,
