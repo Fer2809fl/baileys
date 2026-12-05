@@ -49,6 +49,7 @@ export declare const MEDIA_HKDF_KEY_MAPPING: {
     'md-msg-hist': string;
     'md-app-state': string;
     'product-catalog-image': string;
+    'chat-wallpaper-image': string;
     'payment-bg-image': string;
     ptv: string;
     'biz-cover-photo': string;
