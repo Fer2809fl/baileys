@@ -226,6 +226,10 @@ export declare const makeCommunitiesSocket: (config: SocketConfig) => {
       jid: string;
     })[]
   >;
+  setChatTheme: (jid: string, theme: string | import("../index.js").ChatThemeSetting, options?: MessageRelayOptions) => Promise<string>;
+  setChatThemeColor: (jid: string, colorOptions?: import("../index.js").ChatThemeColorOptions, options?: MessageRelayOptions) => Promise<string>;
+  clearChatTheme: (jid: string, options?: MessageRelayOptions) => Promise<string>;
+  setChatWallpaper: (jid: string, image: import("../index.js").ChatWallpaperInput, options?: import("../index.js").ChatWallpaperOptions & MessageRelayOptions) => Promise<string>;
   updateMemberLabel: (jid: string, memberLabel: string) => Promise<string>;
   updateMediaMessage: (
     message: import("../Types/index.js").WAMessage,
