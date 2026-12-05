@@ -1,5 +1,4 @@
 import type { WAMediaUpload } from "./Message.js";
-import type { MessageRelayOptions } from "./Message.js";
 
 export type ChatThemeSetting = {
   settingTimestampMs?: number;
