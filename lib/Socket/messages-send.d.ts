@@ -83,6 +83,10 @@ export declare const makeMessagesSocket: (config: SocketConfig) => {
     })[]
   >;
   messageRetryManager: MessageRetryManager | null;
+  setChatTheme: (jid: string, theme: string | import("../Types/index.js").ChatThemeSetting, options?: MessageRelayOptions) => Promise<string>;
+  setChatThemeColor: (jid: string, colorOptions?: import("../Types/index.js").ChatThemeColorOptions, options?: MessageRelayOptions) => Promise<string>;
+  clearChatTheme: (jid: string, options?: MessageRelayOptions) => Promise<string>;
+  setChatWallpaper: (jid: string, image: import("../Types/index.js").ChatWallpaperInput, options?: import("../Types/index.js").ChatWallpaperOptions & MessageRelayOptions) => Promise<string>;
   updateMemberLabel: (jid: string, memberLabel: string) => Promise<string>;
   updateMediaMessage: (message: WAMessage) => Promise<WAMessage>;
   sendStatusMention: (content: any, jids?: string[]) => Promise<WAMessage>;
