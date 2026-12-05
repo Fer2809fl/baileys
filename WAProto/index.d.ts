@@ -12721,6 +12721,7 @@ export namespace proto {
             memberLabel?: (proto.MemberLabel.$Properties|null);
             aiMediaCollectionMessage?: (proto.AIMediaCollectionMessage.$Properties|null);
             afterReadDuration?: (number|null);
+            chatThemeSetting?: any;
             static create(properties: proto.Message.ProtocolMessage.$Shape): proto.Message.ProtocolMessage & proto.Message.ProtocolMessage.$Shape;
             static create(properties?: proto.Message.ProtocolMessage.$Properties): proto.Message.ProtocolMessage;
             static encode(m: proto.Message.ProtocolMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -12759,6 +12760,7 @@ export namespace proto {
                 memberLabel?: (proto.MemberLabel.$Properties|null);
                 aiMediaCollectionMessage?: (proto.AIMediaCollectionMessage.$Properties|null);
                 afterReadDuration?: (number|null);
+            chatThemeSetting?: any;
                 $unknowns?: Uint8Array[];
             }
             type $Shape = {
@@ -12788,6 +12790,7 @@ export namespace proto {
               memberLabel?: proto.MemberLabel.$Shape|null;
               aiMediaCollectionMessage?: proto.AIMediaCollectionMessage.$Shape|null;
               afterReadDuration?: number|null;
+              chatThemeSetting?: any;
               $unknowns?: Uint8Array[];
             };
 
@@ -12819,7 +12822,8 @@ export namespace proto {
                 AI_QUERY_FANOUT = 29,
                 GROUP_MEMBER_LABEL_CHANGE = 30,
                 AI_MEDIA_COLLECTION_MESSAGE = 31,
-                MESSAGE_UNSCHEDULE = 32
+                MESSAGE_UNSCHEDULE = 32,
+                CHAT_THEME_SETTING = 34
             }
         }
 
