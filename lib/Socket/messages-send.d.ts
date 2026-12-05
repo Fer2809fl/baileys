@@ -83,9 +83,9 @@ export declare const makeMessagesSocket: (config: SocketConfig) => {
     })[]
   >;
   messageRetryManager: MessageRetryManager | null;
-  setChatTheme: (jid: string, theme: string | import("../Types/index.js").ChatThemeSetting, options?: import("../Types/index.js").MessageRelayOptions) => Promise<string>;
-  setChatThemeColor: (jid: string, colorOptions?: import("../Types/index.js").ChatThemeColorOptions, options?: import("../Types/index.js").MessageRelayOptions) => Promise<string>;
-  clearChatTheme: (jid: string, options?: import("../Types/index.js").MessageRelayOptions) => Promise<string>;
+  setChatTheme: (jid: string, theme: string | import("../Types/index.js").ChatThemeSetting, options?: import("../Types/index.js").ChatWallpaperOptions & import("../Types/index.js").MessageRelayOptions) => Promise<string>;
+  setChatThemeColor: (jid: string, colorOptions?: import("../Types/index.js").ChatThemeColorOptions, options?: import("../Types/index.js").ChatWallpaperOptions & import("../Types/index.js").MessageRelayOptions) => Promise<string>;
+  clearChatTheme: (jid: string, options?: import("../Types/index.js").ChatWallpaperOptions & import("../Types/index.js").MessageRelayOptions) => Promise<string>;
   setChatWallpaper: (jid: string, image: import("../Types/index.js").ChatWallpaperInput, options?: import("../Types/index.js").ChatWallpaperOptions & MessageRelayOptions) => Promise<string>;
   updateMemberLabel: (jid: string, memberLabel: string) => Promise<string>;
   updateMediaMessage: (message: WAMessage) => Promise<WAMessage>;
