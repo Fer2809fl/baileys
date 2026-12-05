@@ -844,6 +844,100 @@ await sock.sendMessage(canalJid, { text: 'Novedades de hoy 🎉' })
 
 ---
 
+## 🎨 Temas compartidos y fondos de chat
+
+Esta versión incorpora el protocolo `CHAT_THEME_SETTING` para aplicar un tema compartido a un chat o grupo. En grupos, WhatsApp requiere que la cuenta conectada sea administradora. La disponibilidad visual también depende de que cada integrante use una versión de WhatsApp compatible con esta función.
+
+### Cambiar el color
+
+```javascript
+// Color sólido para los modos claro y oscuro
+await sock.setChatThemeColor(groupJid, {
+  colorLight: '#168C55',
+  colorDark: '#126B45',
+  isDoodleEnabled: false,
+});
+```
+
+También puedes aplicar uno de los identificadores de tema compatibles:
+
+```javascript
+await sock.setChatTheme(groupJid, 'Emerald@Minimal');
+await sock.clearChatTheme(groupJid); // quitar el tema compartido
+```
+
+### Colocar una fotografía como fondo
+
+```javascript
+import { readFile } from 'node:fs/promises';
+
+const image = await readFile('./wallpaper.jpg');
+await sock.setChatWallpaper(groupJid, image, { dimLevel: 0.15 });
+```
+
+También acepta una URL, un stream o un objeto de imagen ya subido:
+
+```javascript
+await sock.setChatWallpaper(groupJid, {
+  url: 'https://example.com/wallpaper.jpg',
+}, { dimLevel: 0.2 });
+```
+
+### Agregarlo a un comando del bot
+
+Ejemplo de plugin para un bot que usa el formato de handlers de Baileys. El comando permite `.tema color #168C55`, responder a una imagen con `.tema foto` y usar `.tema quitar`.
+
+```javascript
+const handler = async (m, { conn, args }) => {
+  if (!m.isGroup) throw 'Este comando solo funciona en grupos.';
+
+  const isAdmin = await conn.isGroupAdmin(m.chat, m.sender);
+  const botIsAdmin = await conn.isGroupAdmin(m.chat, conn.user.id);
+
+  if (!isAdmin) throw 'Solo los administradores pueden cambiar el tema.';
+  if (!botIsAdmin) throw 'Necesito ser administrador del grupo.';
+
+  const action = (args[0] || '').toLowerCase();
+
+  if (action === 'color') {
+    const color = args[1];
+    if (!color) throw 'Uso: .tema color #168C55';
+
+    await conn.setChatThemeColor(m.chat, {
+      colorLight: color,
+      colorDark: color,
+      isDoodleEnabled: false,
+    });
+    return m.reply('🎨 Tema de color actualizado.');
+  }
+
+  if (action === 'foto') {
+    const quoted = m.quoted;
+    if (!quoted) throw 'Responde a una imagen con .tema foto';
+
+    const image = await quoted.download();
+    await conn.setChatWallpaper(m.chat, image, { dimLevel: 0.15 });
+    return m.reply('🖼️ Fondo compartido actualizado.');
+  }
+
+  if (action === 'quitar') {
+    await conn.clearChatTheme(m.chat);
+    return m.reply('♻️ Se restauró el tema predeterminado.');
+  }
+
+  throw 'Usa: .tema color #168C55, .tema foto o .tema quitar';
+};
+
+handler.command = ['tema'];
+export default handler;
+```
+
+**Métodos disponibles:** `sock.setChatTheme(jid, presetOrSetting)`, `sock.setChatThemeColor(jid, options)`, `sock.setChatWallpaper(jid, image, options)` y `sock.clearChatTheme(jid)`.
+
+El fondo se carga cifrado mediante el tipo de medio `chat-wallpaper-image`; el mensaje compartido se envía como `CHAT_THEME_SETTING`. No cambia la foto de perfil ni el icono del grupo.
+
+---
+
 ## 📜 Historial de mensajes
 
 Pide al teléfono mensajes anteriores sin necesidad de volver a vincular el dispositivo.
