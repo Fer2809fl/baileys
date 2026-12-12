@@ -1,14 +1,14 @@
-name: Baileys runtime smoke tests
+name: Baileys npm branch validation
 on:
   push:
-    branches: [main]
+    branches: [main, npm]
   pull_request:
-    branches: [main]
+    branches: [main, npm]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  smoke:
+  validate:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -21,7 +21,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
           package-manager-cache: false
       - run: npm install --ignore-scripts --legacy-peer-deps
-      - name: TypeScript public API check
-        run: npm run typecheck
-      - name: JavaScript runtime smoke tests
-        run: npm run test:smoke
+      - name: Package checks
+        run: npm run check
+      - name: Verify npm tarball contents
+        run: npm pack --dry-run
