@@ -5,16 +5,27 @@
 # Baileys
 ### API de WhatsApp Web para Node.js
 
-[![version](https://img.shields.io/badge/version-7.0.9-blueviolet)](https://github.com/Fer2809fl/baileys/releases)
+[![version](https://img.shields.io/badge/version-7.0.10-blueviolet)](https://github.com/Fer2809fl/baileys/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-supported-blue)](https://www.typescriptlang.org)
 
 *Conecta tus proyectos de Node.js con WhatsApp Web mediante una API flexible, sin Selenium.*
 
-**Versión actual: `7.0.9` · Mantenido por [Fer2809fl](https://github.com/Fer2809fl)**
+**Versión actual: `7.0.10` · Mantenido por [Fer2809fl](https://github.com/Fer2809fl)**
 
 </div>
+
+---
+
+## 🆕 Novedades — v7.0.10
+
+**Preparación de publicación y transparencia de seguridad para npm.**
+
+- Se declara el contenido de doble uso mediante `contentPolicy`, conforme a la política de npm.
+- Se agrega el archivo raíz `DISCLOSURE` con las capacidades de la librería y sus usos legítimos previstos.
+- Se incluye `DISCLOSURE` en el paquete publicado mediante el campo `files` de `package.json`.
+- No se modifican las APIs ni el comportamiento de conexión de WhatsApp.
 
 ---
 
@@ -180,7 +191,7 @@ yarn add github:Fer2809fl/baileys
 ```json
 {
   "dependencies": {
-    "@fer2809fl/baileys": "^7.0.9"
+    "@fer2809fl/baileys": "^7.0.10"
   }
 }
 ```
