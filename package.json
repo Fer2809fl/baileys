@@ -1,7 +1,7 @@
 {
-  "name": "@fer2809fl/baileys",
+  "name": "@fernox/baileys",
   "type": "module",
-  "version": "7.0.10",
+  "version": "7.0.9",
   "description": "BAILEYS",
   "homepage": "https://github.com/Fer2809fl/baileys",
   "repository": {
@@ -14,8 +14,7 @@
   "types": "lib/index.d.ts",
   "files": [
     "lib/**/*",
-    "WAProto/**/*",
-    "DISCLOSURE"
+    "WAProto/**/*"
   ],
   "keywords": [
     "baileys",
@@ -88,8 +87,5 @@
     "test:smoke": "node type-tests/runtime-smoke.mjs",
     "check:js": "node scripts/check-js.js",
     "check": "npm run typecheck && npm run test:smoke && npm run check:js"
-  },
-  "contentPolicy": {
-    "class": "dual-use"
   }
 }
