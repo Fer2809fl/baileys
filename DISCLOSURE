@@ -1,0 +1,20 @@
+BAILEYS — DUAL-USE DISCLOSURE
+
+This package implements a client library for connecting Node.js applications
+to WhatsApp Web-compatible messaging sessions. Its functionality includes
+session authentication and persistence, WebSocket communication, message
+handling and sending, group and channel operations, media processing, and
+automation interfaces for developers.
+
+Intended legitimate uses include personal projects, development and testing,
+and messaging integrations operated by account owners or with the authorization
+of the relevant account holders.
+
+The package is not intended to facilitate spam, unsolicited bulk messaging,
+credential theft, account takeover, unauthorized access, impersonation,
+surveillance, or other abusive activity. Users are responsible for complying
+with WhatsApp's terms, applicable laws, and the consent requirements of
+people they communicate with.
+
+This disclosure describes the package's intended functionality and use;
+it does not claim that npm publication or approval is guaranteed.
