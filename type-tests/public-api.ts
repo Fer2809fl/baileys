@@ -1,4 +1,4 @@
-import { Carousel, downloadContentFromMessage, getUrlFromDirectPath } from '../lib/index.js';
+import { Carousel, downloadContentFromMessage, getUrlFromDirectPath, makeStickerPack, decodeStickerMetadata } from '../lib/index.js';
 import type { WASocket } from '../lib/index.js';
 import type { SignalKeyStoreWithTransaction } from '../lib/Types/Auth.js';
 import type { MediaDownloadOptions } from '../lib/Utils/messages-media.js';
@@ -32,3 +32,12 @@ void downloadContentFromMessage(
   'image',
   mediaOptions
 );
+
+const stickerPack = makeStickerPack({
+  name: "Typed pack",
+  stickers: [{ sticker: Buffer.from("webp"), premium: true, description: "Premium sticker" }]
+});
+const stickerPremium: boolean = stickerPack.stickerPack.stickers[0].premium ?? false;
+const stickerMetadata = decodeStickerMetadata("label");
+void stickerPremium;
+void stickerMetadata;

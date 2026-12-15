@@ -12,9 +12,36 @@ import { downloadEncryptedContent, getWAUploadToServer, toBuffer } from '../lib/
 import { proto } from '../WAProto/index.js';
 import processMessage from '../lib/Utils/process-message.js';
 import { decodeMessageNode } from '../lib/Utils/decode-wa-message.js';
-import { Carousel, downloadContentFromMessage } from '../lib/index.js';
+import { Carousel, downloadContentFromMessage, makeStickerPack, encodeStickerMetadata, decodeStickerMetadata, ActiveCall } from '../lib/index.js';
 
 const socket = { relayMessage: async () => undefined };
+const stickerPack = makeStickerPack({
+  name: 'WebP test pack',
+  description: 'Pack description',
+  stickers: [
+    { sticker: Buffer.from('RIFF0000WEBP'), description: 'Premium description', premium: true, emojis: ['⭐'] },
+    Buffer.from('RIFF0000WEBP')
+  ]
+});
+assert.equal(stickerPack.stickerPack.stickers.length, 2);
+assert.equal(stickerPack.stickerPack.stickers[0].premium, true);
+assert.equal(stickerPack.stickerPack.stickers[1].premium, false);
+assert.equal(stickerPack.stickerPack.cover, stickerPack.stickerPack.stickers[0].sticker);
+const stickerLabel = encodeStickerMetadata({ premium: true, description: 'Premium description', accessibilityLabel: 'Premium label' });
+assert.deepEqual(decodeStickerMetadata(stickerLabel), { premium: true, description: 'Premium description', accessibilityLabel: 'Premium label' });
+assert.deepEqual(decodeStickerMetadata('Free sticker'), { premium: false, description: 'Free sticker', accessibilityLabel: 'Free sticker' });
+assert.throws(() => makeStickerPack({ name: 'Invalid', stickers: [] }), /at least one sticker/);
+assert.throws(() => makeStickerPack({ name: 'Invalid', stickers: Array(61).fill(Buffer.from('x')) }), /60 stickers/);
+const callEngine = { endCount: 0, endCall() { this.endCount += 1; }, setMute() {} };
+const activeCall = new ActiveCall('smoke-call', callEngine, 0);
+let endedCount = 0;
+activeCall.on('ended', () => { endedCount += 1; });
+activeCall.end();
+activeCall.end();
+assert.equal(callEngine.endCount, 1);
+assert.equal(endedCount, 1);
+assert.equal(await activeCall.waitForEnd(), 'local_end');
+
 const card = () => ({
   header: {
     hasMediaAttachment: true,

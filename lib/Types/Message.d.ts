@@ -219,6 +219,8 @@ export type StickerPackItem =
       sticker: WAMediaUpload;
       emojis?: string[];
       accessibilityLabel?: string;
+      description?: string;
+      premium?: boolean;
     };
 export type StickerPackContent = {
   name: string;
