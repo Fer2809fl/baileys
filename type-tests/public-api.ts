@@ -37,7 +37,8 @@ const stickerPack = makeStickerPack({
   name: "Typed pack",
   stickers: [{ sticker: Buffer.from("webp"), premium: true, description: "Premium sticker" }]
 });
-const stickerPremium: boolean = stickerPack.stickerPack.stickers[0].premium ?? false;
+const firstSticker = stickerPack.stickerPack.stickers[0];
+const stickerPremium: boolean = "premium" in firstSticker ? firstSticker.premium ?? false : false;
 const stickerMetadata = decodeStickerMetadata("label");
 void stickerPremium;
 void stickerMetadata;
